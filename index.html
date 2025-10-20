@@ -1,0 +1,638 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Love</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* General Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Global Styles */
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #ffd1dc, #ffb7c5);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+            color: #8a1c4a;
+        }
+
+        /* Password Modal */
+        .password-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 182, 193, 0.95);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            transition: opacity 0.5s ease;
+        }
+
+        .password-content {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            animation: bounceIn 1s forwards;
+        }
+
+            .password-content h2 {
+                font-family: 'Dancing Script', cursive;
+                font-size: 32px;
+                margin-bottom: 20px;
+                color: #d81b60;
+            }
+
+        .password-input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ffb7c5;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            font-size: 16px;
+            text-align: center;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+            .password-input:focus {
+                border-color: #d81b60;
+            }
+
+        .submit-btn {
+            background: #d81b60;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background 0.3s, transform 0.2s;
+        }
+
+            .submit-btn:hover {
+                background: #b71550;
+                transform: scale(1.05);
+            }
+
+        /* Welcome Screen */
+        .welcome-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #ffd1dc, #ffb7c5);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 30px; /* Space between message and button */
+            z-index: 99;
+            transition: opacity 0.8s ease;
+        }
+
+        .welcome-message {
+            font-family: 'Dancing Script', cursive;
+            font-size: 48px;
+            color: #d81b60;
+            text-align: center;
+            animation: pulse 2s infinite, float 3s ease-in-out infinite;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Are You Ready Button */
+        #readyBtn {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            padding: 15px 30px;
+            background: #ff4d4d;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 20px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(216, 27, 96, 0.4);
+            transition: all 0.3s ease;
+        }
+
+            #readyBtn:hover {
+                background: #d81b60;
+                transform: scale(1.1);
+            }
+
+        /* Main Content - Slideshow */
+        .container {
+            width: 100%;
+            max-width: 700px;
+            padding: 20px;
+            margin-top: 50px;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .story-slideshow {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            min-height: 500px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .slide {
+            width: 100%;
+            display: none; /* Controlled by JS */
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            animation: fadeIn 0.8s ease forwards;
+        }
+
+            .slide.active {
+                display: flex;
+            }
+
+            .slide h2 {
+                font-family: 'Dancing Script', cursive;
+                font-size: 36px;
+                color: #d81b60;
+                margin-bottom: 10px;
+            }
+
+        .slide-image {
+            width: 100%;
+            max-width: 500px;
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            object-fit: cover; /* Ensures image fills container nicely */
+        }
+
+        .slide-video {
+            width: 100%;
+            max-width: 500px;
+            height: 300px; /* Adjust as needed */
+            border-radius: 15px;
+            border: none; /* For iframes */
+        }
+
+        .slide p {
+            font-size: 18px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            color: #8a1c4a;
+            white-space: pre-wrap; /* To respect line breaks in the text */
+        }
+
+        .next-btn {
+            background: #ff4d4d;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: 600;
+            transition: background 0.3s, transform 0.2s;
+            margin-top: 20px;
+        }
+
+            .next-btn:hover {
+                background: #d81b60;
+                transform: scale(1.05);
+            }
+
+        /* Decorative Elements & Animations (kept from original code) */
+        .heart, .teddy-bear {
+            position: absolute;
+            z-index: -1;
+            opacity: 0.2;
+            pointer-events: none;
+        }
+
+        .heart {
+            color: #d81b60;
+            font-size: 24px;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .teddy-bear {
+            font-size: 32px;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        @keyframes bounceIn {
+            0% {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+
+            60% {
+                transform: scale(1.05);
+            }
+
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .welcome-message {
+                font-size: 36px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="password-modal" id="passwordModal">
+        <div class="password-content">
+            <h2>ใส่วันครบรอบเราตรงนี้ครับ</h2>
+            <input type="password" class="password-input" id="passwordInput" placeholder="xx.xx.xxxx">
+            <button class="submit-btn" id="submitPassword">Enter</button>
+        </div>
+    </div>
+
+    <div class="welcome-screen" id="welcomeScreen" style="display: none;">
+        <h1 class="welcome-message">เก่งมากครับ, สุขสันต์วันครบรอบล่วงหน้านะ</h1>
+        <button id="readyBtn" class="submit-btn">Are You Ready? 🌹</button>
+    </div>
+
+    <div class="container" id="mainContent" style="display: none;">
+        <div class="story-slideshow" id="storySlideshow">
+        </div>
+    </div>
+
+    <div class="heart" style="top: 10%; left: 5%;">❤️</div>
+    <div class="heart" style="top: 20%; right: 10%;">❤️</div>
+    <div class="heart" style="bottom: 15%; left: 15%;">❤️</div>
+    <div class="teddy-bear" style="top: 30%; left: 10%;">🧸</div>
+    <div class="teddy-bear" style="bottom: 10%; right: 5%;">🧸</div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // --- DOM Elements ---
+            const passwordModal = document.getElementById('passwordModal');
+            const welcomeScreen = document.getElementById('welcomeScreen');
+            const mainContent = document.getElementById('mainContent');
+            const passwordInput = document.getElementById('passwordInput');
+            const submitPassword = document.getElementById('submitPassword');
+            const readyBtn = document.getElementById('readyBtn');
+            const storySlideshow = document.getElementById('storySlideshow');
+
+            let currentSlideIndex = 0;
+
+            // --- SLIDESHOW DATA (EDIT THIS SECTION!) ---
+            // IMPORTANT:
+            // 1. Create a folder named "images" in the same place as this HTML file.
+            // 2. Put your pictures inside that folder.
+            // 3. Update the 'media' path for each image, e.g., "images/my_photo.jpg".
+            // 4. Update the password below.
+
+            const slideshowData = [
+                {
+                    type: 'image',
+                    title: "สไลด์ที่ 1: จุดเริ่มต้น 💖",
+                    content: "นี่คือรูปแรกๆ ที่เราถ่ายด้วยกัน... จำได้ไหมว่าตอนนั้นเราเขินกันขนาดไหน?",
+                    media: "media/IMG_9279.jpg",
+                    buttonText: "ต่อไป"
+                },
+                {
+                    type: 'image',
+                    title: "สไลด์ที่ 2: จับมือกันครั้งแรก 🚗",
+                    content: "ยังจำได้มั้ยช่วงแรกๆที่เบ้บมานอนกับเค้า การจับมือครั้งนั้นทำให้เค้าอยากได้เบ้บเข้ามาในชีวิต",
+                    media: "media/A57E5280-29F6-4879-9A50-7FDA4F410EFE.jpg",
+                    buttonText: "ความทรงจำถัดไป"
+                },
+                {
+                    type: 'image',
+                    title: "สไลด์ที่ 3: ข้อความจากใจ",
+                    content: "ทุกครั้งที่เค้ามองเบ้บ เค้ารู้สึกเหมือนได้รางวัลใหญ่ที่สุดในชีวิต",
+                    media: "media/IMG_0420.jpg",
+                    buttonText: "มาดูรูปถัดไปกัน!"
+                },
+                {
+                    type: 'video',
+                    title: "สไลด์ที่ 4: ปีใหม่",
+                    content: "ปีใหม่ที่เราได้ไปดูพลุด้วยกันสองคน หนาวมากๆเลยแต่มีความสุขมากๆ อยากพาไปดูอีก",
+                    // Replace with your YouTube EMBED link (e.g., https://www.youtube.com/embed/dQw4w9WgXcQ)
+                    media: "media/IMG_4075.MOV",
+                    buttonText: "ต่อเลย"
+                },
+                {
+                    type: 'video',
+                    title: "สไลด์ที่ 5: ได้นั่งเรือ",
+                    content: "เค้ามีความสุขมากๆเลยที่ได้ทำอะไรใหม่ๆ แล้วมีเบ้บไปด้วย",
+                    media: "media/IMG_5214.MOV",
+                    buttonText: "มาดูรูปถัดไปกัน!"
+                },
+                {
+                    type: 'video',
+                    title: "สไลด์ที่ 6: ของขวัญวันครบรอบ",
+                    content: "เค้าชอบเวลาที่ได้เซอร์ไพรส์เบ้บ แล้วเบ้บก็ชอบของขวัญเค้า",
+                    media: "media/IMG_4407.MOV",
+                    buttonText: "มาดูรูปถัดไปกัน!"
+                },
+                {
+                    type: 'image',
+                    title: "สไลด์ที่ 7: ของขวัญวันครบรอบ",
+                    content: "อีกอันนึง",
+                    media: "media/IMG_7172.jpg",
+                    buttonText: "มาดูรูปถัดไปกัน!"
+                },
+                {
+                    type: 'image',
+                    title: "สไลด์ที่ 8: คนสวยของเค้า",
+                    content: "เบ้บเป็นคนที่สวยที่สุดในชีวิตเค้าเลย เค้ามองว่าสวยตลอดถึงไม่พูด",
+                    media: "media/67FC13B1-173E-455D-A9C6-98128F9FF993.jpg",
+                    buttonText: "มาดูรูปถัดไปกัน!"
+                },
+                {
+                    type: 'image',
+                    title: "สไลด์ที่ 9: ขอโทษที่ดูแลได้ไม่ดีนะ",
+                    content: "ขอโทษจริงที่ต้องให้ไปไหนมาไหนคนเดียวตลอด ต่อจากนี้เค้าจะพยายามให้มากที่สุดนะ",
+                    media: "media/00A22CAB-076C-42C8-ADFC-52E21E04573E.jpg",
+                    buttonText: "มาดูรูปถัดไปกัน!"
+                },
+                {
+                    type: 'image',
+                    title: "สไลด์ที่ 10: ขอบคุณนะ",
+                    content: "ขอบคุณที่คอยอยู่ข้างๆเค้ามาตลอดนะ",
+                    media: "media/IMG_4836.jpg",
+                    buttonText: "มาดูรูปถัดไปกัน!"
+                },
+                {
+                    type: 'video',
+                    title: "สไลด์ที่ 11: สวยที่สุด",
+                    content: "ถึงตอนนี้กับตอนนั้นจะต่างกัน แต่ถึงยังไงเบ้บก็สวยอยู่ดี",
+                    media: "media/94AFE010-3FAD-4C39-9812-C083A10448A2.MOV",
+                    buttonText: "มาดูรูปถัดไปกัน!"
+                },
+                {
+                    type: 'image',
+                    title: "สไลด์ที่ 12: มีความสุขมากเลย",
+                    content: "เค้าพลาดเองแหละที่ไม่ยอมไปไหนด้วย จนโมเม้นแบบนี้ไม่ค่อยมี",
+                    media: "media/D20A8756-E3CF-418F-A281-CA284569CA42.jpg",
+                    buttonText: "มาดูรูปถัดไปกัน!"
+                },
+                {
+                    type: 'image',
+                    title: "สไลด์ที่ 13: ไปเดทกัน",
+                    content: "ถึงเค้าจะบ่นว่าไม่มีตัง แต่เค้าชอบที่สุดเวลาที่ได้ไปกินข้าวข้างนอกกัน",
+                    media: "media/4F5061DC-C32D-43B0-A71A-52D562AE1F41.jpg",
+                    buttonText: "มาดูรูปถัดไปกัน!"
+                },
+                {
+                    type: 'image',
+                    title: "สไลด์ที่ 14: เหนื่อยด้วยกันตลอด",
+                    content: "เวลาเบ้บเหนื่อยหรือง่วง จะชอบเอาหัวมานอนพิงเค้าตลอด <3",
+                    media: "media/IMG_3473.jpg",
+                    buttonText: "มาดูรูปถัดไปกัน!"
+                },
+                {
+                    type: 'image',
+                    title: "สไลด์ที่ 15: รักที่สุดทั้งแม่ทั้งลูกเลย",
+                    content: "จริงๆบ้านเราก็อบอุ่นขึ้นเพราะแมวด้วยแหละ",
+                    media: "media/IMG_1926.jpg",
+                    buttonText: "มาดูรูปถัดไปกัน!"
+                },
+                {
+                    type: 'image',
+                    title: "สไลด์ที่ 16: ไม่เคยไม่รักเบ้บเลยสักครั้ง",
+                    content: "ขอสัญญานะเค้าจะทำให้เรื่องนี้ดีขึ้น",
+                    media: "media/IMG_2247.jpg",
+                    buttonText: "มาดูรูปถัดไปกัน!"
+                },
+                {
+                    type: 'image',
+                    title: "สไลด์ที่ 17: เก่งที่สุดเลย",
+                    content: "เบ้บเคยผ่านหลายๆเรื่องมาได้เบ้บเก่งที่สุด เบ้บเข้มแข็งที่สุดเลย เค้าไม่รู้เลยว่าจะเข้มแข็งเหมือนเบ้บได้มั้ย",
+                    media: "media/709959DF-D05D-40D9-B8AB-E55389C2D17C.jpg",
+                    buttonText: "มาดูรูปถัดไปกัน!"
+                },
+                {
+                    type: 'image',
+                    title: "สไลด์ที่ 18: ชอบที่สุด",
+                    content: "ขอบคุณที่คอยกอดเค้าเรื่อยๆมานะ",
+                    media: "media/6DD726C4-0835-4B39-AE3D-6E40DF383251.jpg",
+                    buttonText: "มาดูรูปถัดไปกัน!"
+                },
+                {
+                    type: 'image',
+                    title: "สไลด์ที่ 19: เบ้บครับ",
+                    content: "ถึงเค้าจะไม่มีอะไรดีแต่เบ้บก็ยังอยู่ด้วย",
+                    media: "media/EEB90EE5-6E83-4813-A785-45C10FE3AC4C.jpg",
+                    buttonText: "มาดูรูปถัดไปกัน!"
+                },
+                {
+                    type: 'image',
+                    title: "สไลด์ที่ 20: หวังว่าเบ้บจะดูจนจบนะ",
+                    content: "",
+                    media: "media/IMG_2227.jpg",
+                    buttonText: "มาดูรูปถัดไปกัน!"
+                },
+                // *** DUPLICATE AND EDIT THIS SECTION 20 TIMES FOR YOUR FULL STORY ***
+                // { type: 'image', title: "Slide 5 Title", content: "Slide 5 Text", media: "images/photo5.jpg", buttonText: "Next" },
+                // ...
+                // --- THIS MUST BE THE LAST SLIDE ---
+                {
+                    type: 'final',
+                    title: "สุดท้ายแล้ว",
+                    content: "ขอบคุณนะที่เข้ามาดู ขอโทษกับทุกๆสิ่งทุกๆอย่างนะ ขอบคุณที่ทำให้ชีวิตเค้ามีความหมายนะครับ เค้าขอโอกาศให้เค้าได้ทำให้มันดีขึ้นนะครับ รักที่สุดรักมากๆแล้วก็รักมาตลอดเลยนะ สุขสันต์วันครบรอบครับ❤️",
+                    media: null,
+                    buttonText: "ปิดหน้าต่าง"
+                }
+            ];
+            // --- END OF SLIDESHOW DATA ---
+
+            // --- CONFIGURATION ---
+            const CORRECT_PASSWORD = '26.02.2022'; // *** CHANGE THIS TO YOUR ANNIVERSARY DATE ***
+
+            // --- FUNCTIONS ---
+
+            // 1. Render the Slideshow elements
+            function renderSlideshow() {
+                slideshowData.forEach((slide, index) => {
+                    const slideElement = document.createElement('div');
+                    slideElement.classList.add('slide');
+                    slideElement.id = `slide-${index}`;
+
+                    let mediaHTML = '';
+                    if (slide.type === 'image' && slide.media) {
+                        mediaHTML = `<img src="${slide.media}" alt="${slide.title}" class="slide-image">`;
+                    } else if (slide.type === 'video' && slide.media) {
+                        // Use iframe for YouTube embed, or video tag for local files
+                        if (slide.media.includes('youtube.com/embed')) {
+                            mediaHTML = `<iframe class="slide-video" src="${slide.media}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+                        } else {
+                            mediaHTML = `<video class="slide-video" controls><source src="${slide.media}" type="video/mp4">Your browser does not support the video tag.</video>`;
+                        }
+                    }
+
+                    slideElement.innerHTML = `
+                                <h2>${slide.title}</h2>
+                                ${mediaHTML}
+                                <p>${slide.content}</p>
+                                <button class="next-btn" data-slide-index="${index}">${slide.buttonText}</button>
+                            `;
+
+                    storySlideshow.appendChild(slideElement);
+                });
+            }
+
+            // 2. Display the current slide and manage buttons
+            function showSlide(index) {
+                const slides = document.querySelectorAll('.slide');
+
+                // Hide all slides
+                slides.forEach(s => s.classList.remove('active'));
+
+                // Show the current slide
+                if (slides[index]) {
+                    slides[index].classList.add('active');
+                    currentSlideIndex = index;
+                }
+            }
+
+            // 3. Go to the next slide
+            function goToNextSlide() {
+                // Prevent going past the last slide
+                if (currentSlideIndex >= slideshowData.length - 1) {
+                    return;
+                }
+                showSlide(currentSlideIndex + 1);
+            }
+
+            // --- EVENT LISTENERS ---
+
+            // 1. Password Check
+            submitPassword.addEventListener('click', function () {
+                if (passwordInput.value.toLowerCase() === CORRECT_PASSWORD) {
+                    passwordModal.style.opacity = '0';
+                    setTimeout(() => {
+                        passwordModal.style.display = 'none';
+                        welcomeScreen.style.display = 'flex'; // Show welcome screen
+                    }, 500);
+                } else {
+                    passwordInput.value = '';
+                    passwordInput.placeholder = 'ลองใหม่ครับที่รัก';
+                    passwordInput.style.borderColor = '#ff4d4d';
+                    setTimeout(() => {
+                        passwordInput.style.borderColor = '#ffb7c5';
+                        passwordInput.placeholder = 'xx.xx.xxxx';
+                    }, 1500);
+                }
+            });
+
+            // Allow Enter key to submit password
+            passwordInput.addEventListener('keypress', function (e) {
+                if (e.key === 'Enter') {
+                    submitPassword.click();
+                }
+            });
+
+            // 2. Start Button
+            readyBtn.addEventListener('click', function () {
+                welcomeScreen.style.opacity = '0';
+                setTimeout(() => {
+                    welcomeScreen.style.display = 'none';
+                    mainContent.style.display = 'block'; // Show main content area
+                    // Ensure the content fades in nicely
+                    mainContent.style.opacity = '0';
+                    setTimeout(() => {
+                        mainContent.style.opacity = '1';
+                        showSlide(0); // Start the slideshow at the first slide (index 0)
+                    }, 50);
+                }, 800);
+            });
+
+            // 3. Next Button Listener (Delegation for all 'next-btn' buttons)
+            storySlideshow.addEventListener('click', function (e) {
+                if (e.target.classList.contains('next-btn')) {
+                    goToNextSlide();
+                }
+            });
+
+            // 4. Initial Setup
+            renderSlideshow();
+
+            // 5. Add floating decorative elements
+            function addFloatingElements() {
+                // This function adds the floating hearts and bears (the ones set in CSS/JS)
+                for (let i = 0; i < 15; i++) {
+                    const heart = document.createElement('div');
+                    heart.classList.add('heart');
+                    heart.innerHTML = '❤️';
+                    heart.style.left = Math.random() * 100 + '%';
+                    heart.style.top = Math.random() * 100 + '%';
+                    heart.style.animationDelay = Math.random() * 5 + 's';
+                    document.body.appendChild(heart);
+                }
+            }
+            addFloatingElements();
+        });
+    </script>
+</body>
+</html>
